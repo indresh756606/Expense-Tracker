@@ -1,0 +1,42 @@
+{
+  "node": {
+    "1b39598032ab51de1f11bda3e44d51f51d227e2a": {
+      "workers": {
+        "app/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=!",
+        "app/_not-found/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=true!",
+        "app/history/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=!"
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/_not-found/page": "action-browser",
+        "app/history/page": "rsc"
+      }
+    },
+    "8e352a329054ae23dae8d9ef077e8751113446de": {
+      "workers": {
+        "app/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=!",
+        "app/_not-found/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=true!",
+        "app/history/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=!"
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/_not-found/page": "action-browser",
+        "app/history/page": "rsc"
+      }
+    },
+    "cb13db656ee17beb9ba80ab6ca72dc2288431116": {
+      "workers": {
+        "app/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=!",
+        "app/_not-found/page": "(action-browser)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=true!",
+        "app/history/page": "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-action-entry-loader.js?actions=%5B%5B%22D%3A%5C%5CexpenseTracker%5C%5Capp%5C%5Cactions%5C%5Cexpense.ts%22%2C%5B%22deleteExpense%22%2C%22saveExpense%22%2C%22getExpenses%22%5D%5D%5D&__client_imported__=!"
+      },
+      "layer": {
+        "app/page": "rsc",
+        "app/_not-found/page": "action-browser",
+        "app/history/page": "rsc"
+      }
+    }
+  },
+  "edge": {},
+  "encryptionKey": "c2QX8MKm7LCapz96z7890zBho8Km7HV8KMStYhn7rUI="
+}

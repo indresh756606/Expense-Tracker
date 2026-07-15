@@ -1,0 +1,10 @@
+date icon is not working which is placed at Dashboard window at right top corner.
+kpi's are not working properly in dashboard screen. Make sure all charts are properly working when user adding expenses.
+remove all dummy entries and connect this project into supabase database.
+    - check project and create appropriate tables for users, expenses, income, etc.
+    - remove all dummy entries from the project.
+    - project url : https://wzqdlzcoxsasesrkfnuc.supabase.co
+    - publishiable key : sb_publishable_BiRYk5poDI4i6g915ZvbSw_oLlr-bZF
+in history page active export PDF button when user click it is generate pdf report of all/ selected timeline expenses
+in history page active CSV Report button when user click it is generate csv report of all/ selected timeline expenses
+in analytics page setup all charts properly

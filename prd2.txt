@@ -1,0 +1,945 @@
+# Product Requirements Document (PRD)
+
+## Expense Tracker Application Upgrade
+
+**Version:** 2.0
+**Status:** Ready for Development
+**Document Owner:** Product Management
+**Application Stack:**
+
+* Frontend: Angular
+* AI Engine: Gemini Pro 3.1
+* Backend Database: Supabase
+* Database URL: `https://wzqdlzcoxsasesrkfnuc.supabase.co`
+
+---
+
+# 1. Project Overview
+
+## Purpose
+
+This document defines the functional and technical requirements for upgrading the existing Expense Tracking application.
+
+The primary objectives are:
+
+* Fix existing dashboard issues.
+* Replace all dummy data with production-ready Supabase storage.
+* Enable PDF and CSV reporting.
+* Complete Analytics visualization.
+* Improve dashboard KPIs.
+* Prepare the application for production deployment.
+
+---
+
+# 2. Goals
+
+### Business Goals
+
+* Deliver a production-ready expense tracker.
+* Store all data securely in Supabase.
+* Provide accurate financial reporting.
+* Improve decision making using analytics.
+* Eliminate placeholder/demo data.
+
+---
+
+# 3. Technical Stack
+
+| Component      | Technology              |
+| -------------- | ----------------------- |
+| Frontend       | Angular                 |
+| Backend        | Supabase                |
+| Authentication | Supabase Auth           |
+| Database       | PostgreSQL (Supabase)   |
+| AI             | Gemini Pro 3.1          |
+| Charts         | ng2-charts / Chart.js   |
+| PDF            | jsPDF + AutoTable       |
+| CSV            | PapaParse / Angular CSV |
+| State          | RxJS                    |
+
+---
+
+# 4. Feature 1 — Dashboard Date Picker Fix
+
+## Problem
+
+The date selector icon located in the top-right area of the Dashboard is currently non-functional.
+
+Users cannot:
+
+* Open calendar
+* Filter dashboard by date
+* View historical KPIs
+
+---
+
+## Root Cause (Expected)
+
+Possible causes include:
+
+* DatePicker component not initialized
+* Event binding missing
+* Reactive form not connected
+* Dashboard service ignoring date filter
+* API query missing date parameters
+
+---
+
+## Functional Requirements
+
+### User Story
+
+As a user,
+
+I want to select a date or date range
+
+So that the dashboard displays information only for that period.
+
+---
+
+### Expected Behaviour
+
+When user clicks date icon:
+
+* Calendar opens
+* User selects:
+
+  * Today
+  * Yesterday
+  * Last 7 Days
+  * Last 30 Days
+  * This Month
+  * Last Month
+  * Custom Range
+
+Dashboard refreshes automatically.
+
+Updated sections:
+
+* Total Expense
+* Total Income
+* Savings
+* Expense Categories
+* Monthly Trend
+* KPI Charts
+
+---
+
+## Acceptance Criteria
+
+* Date icon clickable
+* Calendar opens
+* Date selection updates dashboard
+* Filters persist until changed
+* Charts refresh without page reload
+* No console errors
+
+---
+
+## Dependencies
+
+* Angular Material Datepicker
+* Dashboard Service
+* Supabase queries
+
+---
+
+# 5. Feature 2 — Dashboard KPI Charts
+
+## Problem
+
+Dashboard KPIs are not updating correctly after expense creation.
+
+Charts remain static or display incorrect values.
+
+---
+
+## Required KPI Widgets
+
+### Total Expenses
+
+Displays:
+
+* Current selected period expense
+
+Updates instantly after expense added.
+
+---
+
+### Total Income
+
+Displays:
+
+* Income within selected period
+
+---
+
+### Savings
+
+Formula:
+
+Savings = Income − Expenses
+
+---
+
+### Monthly Spending Trend
+
+Chart Type:
+
+Line Chart
+
+Data:
+
+Monthly expense totals.
+
+---
+
+### Expense Category Distribution
+
+Chart Type:
+
+Pie / Doughnut
+
+Displays:
+
+* Food
+* Shopping
+* Bills
+* Travel
+* Entertainment
+* Healthcare
+* Others
+
+---
+
+### Weekly Expenses
+
+Chart Type:
+
+Bar Chart
+
+Displays:
+
+Mon → Sun totals.
+
+---
+
+### Top Spending Categories
+
+Horizontal Bar Chart
+
+Sorted descending.
+
+---
+
+### Recent Transactions
+
+Latest 10 expenses.
+
+---
+
+## Functional Requirements
+
+Whenever:
+
+* Expense Added
+* Expense Edited
+* Expense Deleted
+* Income Added
+
+Dashboard refreshes automatically.
+
+No manual reload required.
+
+---
+
+## Acceptance Criteria
+
+* All KPI cards update correctly
+* Charts display correct values
+* Real-time refresh
+* Responsive layout
+* Empty state handled
+* No duplicated records
+
+---
+
+## Dependencies
+
+* Expense Service
+* Income Service
+* RxJS Observables
+* Chart.js
+
+---
+
+# 6. Feature 3 — Database Migration to Supabase
+
+## Objective
+
+Replace all local dummy data with production Supabase database.
+
+Remove every placeholder entry.
+
+---
+
+# Database Architecture
+
+## users
+
+| Field      | Type      |
+| ---------- | --------- |
+| id         | UUID      |
+| email      | TEXT      |
+| full_name  | TEXT      |
+| avatar_url | TEXT      |
+| currency   | TEXT      |
+| timezone   | TEXT      |
+| created_at | TIMESTAMP |
+| updated_at | TIMESTAMP |
+
+---
+
+## expense_categories
+
+| Field      | Type      |
+| ---------- | --------- |
+| id         | UUID      |
+| user_id    | UUID      |
+| name       | TEXT      |
+| icon       | TEXT      |
+| color      | TEXT      |
+| created_at | TIMESTAMP |
+
+---
+
+## income_categories
+
+| Field      | Type      |
+| ---------- | --------- |
+| id         | UUID      |
+| user_id    | UUID      |
+| name       | TEXT      |
+| created_at | TIMESTAMP |
+
+---
+
+## expenses
+
+| Field          | Type      |
+| -------------- | --------- |
+| id             | UUID      |
+| user_id        | UUID      |
+| category_id    | UUID      |
+| title          | TEXT      |
+| description    | TEXT      |
+| amount         | NUMERIC   |
+| payment_method | TEXT      |
+| expense_date   | DATE      |
+| notes          | TEXT      |
+| receipt_url    | TEXT      |
+| created_at     | TIMESTAMP |
+| updated_at     | TIMESTAMP |
+
+---
+
+## income
+
+| Field       | Type      |
+| ----------- | --------- |
+| id          | UUID      |
+| user_id     | UUID      |
+| category_id | UUID      |
+| title       | TEXT      |
+| amount      | NUMERIC   |
+| income_date | DATE      |
+| notes       | TEXT      |
+| created_at  | TIMESTAMP |
+
+---
+
+## budgets
+
+| Field            | Type      |
+| ---------------- | --------- |
+| id               | UUID      |
+| user_id          | UUID      |
+| category_id      | UUID      |
+| monthly_limit    | NUMERIC   |
+| alert_percentage | INTEGER   |
+| created_at       | TIMESTAMP |
+
+---
+
+## recurring_transactions
+
+| Field     | Type                 |
+| --------- | -------------------- |
+| id        | UUID                 |
+| user_id   | UUID                 |
+| type      | Expense/Income       |
+| frequency | Daily/Weekly/Monthly |
+| next_run  | DATE                 |
+| active    | BOOLEAN              |
+
+---
+
+## ai_insights
+
+| Field      | Type      |
+| ---------- | --------- |
+| id         | UUID      |
+| user_id    | UUID      |
+| prompt     | TEXT      |
+| response   | JSONB     |
+| created_at | TIMESTAMP |
+
+---
+
+# Relationships
+
+```
+Users
+ │
+ ├──────── Expenses
+ │            │
+ │            └──── Expense Categories
+ │
+ ├──────── Income
+ │            │
+ │            └──── Income Categories
+ │
+ ├──────── Budgets
+ │
+ ├──────── AI Insights
+ │
+ └──────── Recurring Transactions
+```
+
+---
+
+# Row Level Security
+
+Enable RLS on every table.
+
+Policy:
+
+```
+User can only access
+
+auth.uid() = user_id
+```
+
+for
+
+* SELECT
+* INSERT
+* UPDATE
+* DELETE
+
+---
+
+# Migration Strategy
+
+## Phase 1
+
+Backup current project.
+
+---
+
+## Phase 2
+
+Create Supabase tables.
+
+---
+
+## Phase 3
+
+Implement Angular services.
+
+---
+
+## Phase 4
+
+Replace local JSON.
+
+Remove:
+
+* mock data
+* sample arrays
+* fake APIs
+
+---
+
+## Phase 5
+
+Delete all placeholder records.
+
+Verify database empty.
+
+---
+
+## Phase 6
+
+Run production migration.
+
+---
+
+## Acceptance Criteria
+
+* No dummy data
+* CRUD works
+* Data persists
+* Secure authentication
+* RLS enabled
+* Zero mock services
+
+---
+
+# 7. Feature 4 — History PDF Export
+
+## Objective
+
+Enable fully functional PDF export.
+
+---
+
+## User Flow
+
+History Page
+
+↓
+
+Click Export PDF
+
+↓
+
+Popup appears
+
+Options
+
+* Export All
+* Export Selected Date Range
+
+↓
+
+Generate PDF
+
+↓
+
+Download automatically
+
+---
+
+## PDF Contents
+
+Header
+
+Company/App Name
+
+Date Generated
+
+Selected Date Range
+
+---
+
+Expense Table
+
+* Date
+* Category
+* Title
+* Amount
+* Payment Method
+* Notes
+
+---
+
+Footer
+
+* Total Expenses
+* Total Income
+* Net Savings
+
+---
+
+## Acceptance Criteria
+
+* PDF downloads successfully
+* Correct formatting
+* Supports large datasets
+* Landscape mode for wide reports
+* Pagination enabled
+
+---
+
+## Dependencies
+
+* jsPDF
+* AutoTable
+
+---
+
+# 8. Feature 5 — CSV Export
+
+## User Flow
+
+History
+
+↓
+
+Export CSV
+
+↓
+
+Select
+
+* All
+* Date Range
+
+↓
+
+Generate CSV
+
+↓
+
+Download
+
+---
+
+## CSV Columns
+
+Date
+
+Category
+
+Title
+
+Description
+
+Amount
+
+Payment Method
+
+Notes
+
+Created Date
+
+---
+
+## Acceptance Criteria
+
+* UTF-8 encoding
+* Excel compatible
+* Correct column order
+* Date filter works
+* Large datasets supported
+
+---
+
+## Dependencies
+
+PapaParse
+
+Angular File Saver
+
+---
+
+# 9. Feature 6 — Analytics Dashboard
+
+## Objective
+
+Build complete analytics page.
+
+---
+
+## Charts
+
+### Expense Trend
+
+Line Chart
+
+Monthly spending.
+
+---
+
+### Income Trend
+
+Line Chart
+
+Monthly income.
+
+---
+
+### Cash Flow
+
+Area Chart
+
+Income vs Expense.
+
+---
+
+### Expense Categories
+
+Pie Chart
+
+---
+
+### Weekly Spending
+
+Bar Chart
+
+---
+
+### Monthly Comparison
+
+Grouped Bar
+
+Current Month
+
+vs
+
+Previous Month
+
+---
+
+### Top Categories
+
+Horizontal Bar
+
+---
+
+### Payment Methods
+
+Pie Chart
+
+UPI
+
+Cash
+
+Card
+
+Wallet
+
+Net Banking
+
+---
+
+### Budget Usage
+
+Gauge Chart
+
+Budget Used %
+
+---
+
+### Savings Trend
+
+Area Chart
+
+---
+
+## Data Sources
+
+Expenses Table
+
+Income Table
+
+Budgets Table
+
+Categories
+
+---
+
+## Acceptance Criteria
+
+* Charts load within 2 seconds
+* Responsive
+* Interactive tooltips
+* Date filters supported
+* Mobile compatible
+
+---
+
+# 10. Gemini Pro 3.1 Integration Considerations
+
+## Existing Integration
+
+Gemini currently powers AI financial insights.
+
+---
+
+## Requirements
+
+Maintain compatibility with existing prompt architecture.
+
+AI should analyze:
+
+* Monthly expenses
+* Spending habits
+* Budget recommendations
+* Savings suggestions
+* Category analysis
+* Financial summary
+
+---
+
+## Error Handling
+
+If Gemini fails:
+
+Display
+
+"Unable to generate insights. Please try again."
+
+Dashboard continues working.
+
+---
+
+## Performance
+
+AI requests asynchronous.
+
+Do not block UI.
+
+Cache latest AI response.
+
+Timeout after 20 seconds.
+
+Retry once.
+
+---
+
+# 11. API Architecture
+
+Angular
+
+↓
+
+Expense Service
+
+↓
+
+Supabase
+
+↓
+
+PostgreSQL
+
+↓
+
+Dashboard
+
+↓
+
+Charts
+
+↓
+
+Gemini
+
+↓
+
+AI Insights
+
+---
+
+# 12. Performance Requirements
+
+* Dashboard <2 sec
+* Analytics <3 sec
+* PDF generation <5 sec
+* CSV generation <3 sec
+* Mobile responsive
+* Lazy loading enabled
+* Pagination implemented
+* Virtual scrolling for large history
+
+---
+
+# 13. Security Requirements
+
+* Supabase Authentication
+* Row Level Security enabled
+* JWT authentication
+* Input validation
+* SQL injection protection
+* XSS protection
+* HTTPS only
+* Secure environment variables (do **not** hardcode project credentials in frontend source)
+
+---
+
+# 14. Risks
+
+| Risk                       | Mitigation                                      |
+| -------------------------- | ----------------------------------------------- |
+| Large datasets slow charts | Server-side aggregation and pagination          |
+| Incorrect migration        | Backup before migration                         |
+| Chart rendering failures   | Standardize Chart.js version and test datasets  |
+| PDF memory issues          | Chunk large reports and paginate                |
+| Gemini API timeout         | Retry once, cache previous successful response  |
+| RLS misconfiguration       | Validate policies with authenticated test users |
+
+---
+
+# 15. Testing Checklist
+
+## Dashboard
+
+* Date filter works
+* KPIs update
+* Charts refresh
+* No UI glitches
+
+---
+
+## Database
+
+* CRUD verified
+* Relationships correct
+* Foreign keys validated
+* RLS enforced
+* Dummy data removed
+
+---
+
+## History
+
+* PDF export
+* CSV export
+* Date range export
+* Large data export
+* File names include export date
+
+---
+
+## Analytics
+
+* All charts render
+* Filters apply correctly
+* Tooltips accurate
+* Empty-state messaging
+* Responsive behavior verified
+
+---
+
+## AI
+
+* Insights generated from live Supabase data
+* Graceful fallback on Gemini errors
+* No UI blocking during AI processing
+
+---
+
+# 16. Definition of Done
+
+The upgrade will be considered complete when:
+
+* Dashboard date filter is fully operational.
+* All KPI cards and dashboard charts update accurately after every expense or income change.
+* All dummy/mock data and services are removed from the application.
+* The application uses Supabase as the single source of truth with a normalized schema and Row Level Security enabled.
+* History page supports fully functional PDF and CSV exports for both all records and user-selected date ranges.
+* Analytics page includes all specified charts with correct live data sources and filtering.
+* Gemini Pro 3.1 continues providing AI-powered financial insights using production data without degrading application performance.
+* Functional, integration, and regression testing pass successfully with no critical or high-severity defects remaining.
